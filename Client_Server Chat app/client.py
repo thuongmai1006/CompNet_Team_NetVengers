@@ -51,7 +51,7 @@ def main():
         print(f"Connection failed: {e}")
         sys.exit(1)
 
-    # ---- INITIAL USERNAME PROMPT ----
+  
     greeting = safe_decode(sock.recv(1024))
     if args.username:
         username = args.username
@@ -60,31 +60,31 @@ def main():
 
     sock.sendall((username + "\n").encode(ENC))
 
-    # ---- PASSWORD HANDSHAKE ----
+  
     response = safe_decode(sock.recv(1024))
 
     if "password" in response.lower():
-        # First password input
+   
         pw1 = getpass.getpass(response)
 
         sock.sendall((pw1 + "\n").encode(ENC))
 
-        # Maybe server asks for confirmation?
+     
         maybe_confirm = safe_decode(sock.recv(1024))
 
         if "confirm" in maybe_confirm.lower():
             pw2 = getpass.getpass(maybe_confirm)
             sock.sendall((pw2 + "\n").encode(ENC))
         else:
-            # If not a confirm message, treat the data as normal output
+           
             sys.stdout.write(maybe_confirm)
             sys.stdout.flush()
     else:
-        # Not a password prompt, print server output
+     
         sys.stdout.write(response)
         sys.stdout.flush()
 
-    # ---- START RECEIVER THREAD ----
+  
     threading.Thread(target=receiver, args=(sock,), daemon=True).start()
 
     print("Connected. Type messages.")
