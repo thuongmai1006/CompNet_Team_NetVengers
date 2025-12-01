@@ -56,7 +56,7 @@ class ChatServer:
     def is_admin(self, username: str) -> bool:
         return username in self.admins
 
-    # Send message to all in room
+   
     def broadcast(self, room, msg, exclude=None):
         with self.lock:
             for c, info in self.clients.items():
@@ -69,7 +69,7 @@ class ChatServer:
     def system(self, room, text):
         self.broadcast(room, f"[system] {text}")
 
-    # Private message send
+   
     def private_msg(self, to_username, text, from_user):
         with self.lock:
             for c, info in self.clients.items():
@@ -81,12 +81,12 @@ class ChatServer:
                         return False
         return False
 
-    # List users in a room
+
     def list_users(self, room):
         with self.lock:
             return sorted([i.username for i in self.clients.values() if i.room == room])
 
-    # Start server
+   
     def start(self):
         self.server.bind((self.host, self.port))
         self.server.listen(50)
@@ -114,7 +114,7 @@ class ChatServer:
             except:
                 pass
 
-    # Main client logic
+   
     def handle_client(self, conn, addr):
         conn.settimeout(300)
 
@@ -203,7 +203,7 @@ class ChatServer:
             self.system(room, f"{username} joined")
             self.broadcast(room, f"[{username}] joined.", exclude=conn)
 
-            # Main loop
+          
             while True:
                 line = recvline()
 
@@ -225,7 +225,7 @@ class ChatServer:
                     conn.sendall(b"[system] Flooding.\n")
                     break
 
-                # Commands
+           
                 if line.startswith("/"):
                     parts = line.split(" ", 2)
                     cmd = parts[0]
@@ -306,7 +306,7 @@ class ChatServer:
             except:
                 pass
 
-    # Close all clients and socket
+  
     def shutdown(self):
         with self.lock:
             for c in list(self.clients.keys()):
