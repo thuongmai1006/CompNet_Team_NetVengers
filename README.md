@@ -1,6 +1,5 @@
-================================================================================
-                        MULTI-ROOM CHAT APPLICATION
-                            User Guide & Commands
+MULTI-ROOM CHAT APPLICATION
+User Guide & Commands
 ================================================================================
 
 TABLE OF CONTENTS
@@ -14,14 +13,15 @@ TABLE OF CONTENTS
 7. Troubleshooting
 
 
-1. OVERVIEW
+
+1) OVERVIEW
 ------------------------------------------------------------------------------------------
 This is a TCP-based multi-room chat server application with network statistics
 tracking. Multiple clients can connect simultaneously, join different chat
 rooms, send public messages, private messages, and view connection statistics.
 
 
-2. GETTING STARTED
+2) GETTING STARTED
 ------------------------------------------------------------------------------------------
 
 STEP 1: Start the Server
@@ -58,7 +58,7 @@ Examples:
     python "Client_Server Chat app/client.py" --host 192.168.1.100 --port 5000 -u Bob
 
 
-3. AVAILABLE COMMANDS
+3) AVAILABLE COMMANDS
 ------------------------------------------------------------------------------------------
 
 /help
@@ -107,7 +107,7 @@ Example:
     Hello everyone!
 
 
-4. USAGE EXAMPLES
+4) USAGE EXAMPLES
 ------------------------------------------------------------------------------------------
 
 Example Session 1: Basic Chat
@@ -174,7 +174,7 @@ Example Session 4: Checking Statistics
     ========================================
 
 
-5. NETWORK STATISTICS
+5) NETWORK STATISTICS
 ------------------------------------------------------------------------------------------
 
 SERVER STATISTICS
@@ -200,7 +200,7 @@ Statistics tracked include:
 - User chat messages (excludes commands)
 
 
-6. ADDITIONAL NETWORK TOOLS
+6) ADDITIONAL NETWORK TOOLS
 ------------------------------------------------------------------------------------------
 
 Your workspace also includes basic TCP/UDP networking examples:
@@ -221,7 +221,7 @@ ICMP Ping Tool:
     Note: May require administrator/root privileges
 
 
-7. TROUBLESHOOTING
+7) TROUBLESHOOTING
 ------------------------------------------------------------------------------------------
 
 Problem: "Connection refused" error
@@ -270,6 +270,4 @@ TIPS
   terminals
 
 
-================================================================================
-                              END OF USER GUIDE
-================================================================================
+END OF USER GUIDE
